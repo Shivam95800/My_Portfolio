@@ -1,0 +1,78 @@
+// Grouped into Frontend, Backend, AI & Data, and Tools (including real stack used across Shivam's 20 projects).
+export const skillGroups = [
+  {
+    id: 'frontend',
+    label: 'Frontend',
+    description: 'Accessible, responsive interfaces and interactive animations.',
+    items: [
+      { name: 'React 19 / Next.js', level: 88 },
+      { name: 'JavaScript (ES6+)', level: 86 },
+      { name: 'HTML5 (Semantic & a11y)', level: 92 },
+      { name: 'CSS3 & Tailwind CSS', level: 90 },
+      { name: 'Material UI & Responsive Grids', level: 80 },
+      { name: 'Framer Motion / GSAP', level: 78 },
+    ],
+  },
+  {
+    id: 'backend',
+    label: 'Backend & DB',
+    description: 'APIs, auth flows, relational & document databases.',
+    items: [
+      { name: 'Python (FastAPI / Flask)', level: 88 },
+      { name: 'Django 5 / DRF', level: 82 },
+      { name: 'Node.js & Express.js', level: 80 },
+      { name: 'SQL & PostgreSQL', level: 85 },
+      { name: 'MongoDB', level: 78 },
+      { name: 'JWT / SimpleJWT Auth', level: 82 },
+    ],
+  },
+  {
+    id: 'ai',
+    label: 'AI & Data Science',
+    description: 'Modeling, computer vision, NLP, and exploratory analytics.',
+    items: [
+      { name: 'Machine Learning & Scikit-Learn', level: 86 },
+      { name: 'EDA & Data Cleaning', level: 90 },
+      { name: 'Descriptive Statistics', level: 84 },
+      { name: 'OpenCV & Face Recognition', level: 78 },
+      { name: 'NLP & Text Summarization', level: 76 },
+      { name: 'Groq / LLM APIs & Agentic AI', level: 80 },
+    ],
+  },
+  {
+    id: 'tools',
+    label: 'Core CS & Tools',
+    description: 'Problem solving, shipping pipelines, and cloud tooling.',
+    items: [
+      { name: 'Java (OOP & 110+ DSA)', level: 86 },
+      { name: 'C Programming', level: 78 },
+      { name: 'Docker & Containerization', level: 74 },
+      { name: 'Git & GitHub', level: 88 },
+      { name: 'Vite, pytest & REST Docs', level: 82 },
+      { name: 'Vercel, Render & IBM Cloud', level: 84 },
+    ],
+  },
+];
+
+export const techMarquee = [
+  'Python',
+  'React 19',
+  'Next.js',
+  'FastAPI',
+  'Django REST',
+  'Scikit-Learn',
+  'PostgreSQL',
+  'MongoDB',
+  'Node.js',
+  'Express.js',
+  'Docker',
+  'OpenCV',
+  'Tailwind CSS',
+  'Java DSA',
+  'SQL',
+  'IBM Cloud',
+  'Oracle OCI',
+  'Streamlit',
+  'Git & GitHub',
+  'Vercel',
+];

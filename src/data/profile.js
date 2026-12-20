@@ -1,0 +1,47 @@
+export const profile = {
+  name: 'Shivam Soni',
+  shortMark: 'SS',
+  headline: 'Building intelligent web & data systems.',
+  roles: [
+    'Full-Stack Developer',
+    'Data Science Engineer',
+    'MERN & FastAPI Builder',
+    'AI / ML Enthusiast',
+    'Java DSA Problem Solver',
+  ],
+  location: 'Greater Noida, Uttar Pradesh, India',
+  shortLocation: 'Greater Noida, IN',
+  degree: 'B.Tech in Computer Science (Data Science)',
+  institute: 'Galgotias College of Engineering and Technology',
+  gradYear: '2027',
+  cgpa: '7+',
+  availability: 'Open to internships & FTE · 2027 Grad',
+  bio: [
+    'I am a final-year B.Tech CSE (Data Science) student at Galgotias College of Engineering and Technology, focused on transforming raw data into actionable insights and shipping reliable full-stack applications with Python, SQL, FastAPI, Django, and React.',
+    'With 3 completed internships — including Emerging Technologies (Agentic AI, Cyber Security & Quantum Computing) at Edunet Foundation × AICTE & IBM SkillsBuild — 110+ LeetCode problems solved, and 8 verified credentials, I bridge data pipelines with clean, user-centric software.',
+  ],
+  photo: './assets/profile.jpg',
+  resume: './assets/resume.pdf',
+  resumeFilename: 'Shivam_Soni_Resume.pdf',
+  email: 'shivam301102@gmail.com',
+  phone: '+91 95800 15881',
+  phoneRaw: '+919580015881',
+  socials: {
+    github: 'https://github.com/Shivam95800',
+    linkedin: 'https://www.linkedin.com/in/shivamsonitech',
+    // TODO: Replace with your personal LeetCode profile URL (e.g. https://leetcode.com/u/YOUR_USERNAME/)
+    leetcode: 'https://leetcode.com',
+    portfolio: 'https://my-portfolio-eight-ashy-89.vercel.app/',
+  },
+  stats: [
+    { label: 'Deployed Projects', value: 20, suffix: '+' },
+    { label: 'LeetCode Solved', value: 110, suffix: '+' },
+    { label: 'Verified Credentials', value: 8, suffix: '' },
+    { label: 'Completed Internships', value: 3, suffix: '' },
+    { label: 'B.Tech CGPA / 10', value: 7, suffix: '+' },
+    { label: 'Core Technologies', value: 28, suffix: '+' },
+  ],
+  softSkills: ['Analytical Thinking', 'Problem Solving', 'Attention to Detail', 'Self-Driven Learning'],
+  // TODO: Replace YOUR_FORM_ID with your real Formspree form ID (https://formspree.io)
+  formspreeEndpoint: 'https://formspree.io/f/YOUR_FORM_ID',
+};

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://my-portfolio-eight-ashy-89.vercel.app/sitemap.xml
