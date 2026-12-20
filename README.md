@@ -5,7 +5,7 @@
 [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Shivam95800)
 [![Email](https://img.shields.io/badge/Email-Contact%20Me-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:shivam301102@gmail.com)
 
-A modern, high-performance, ultra-interactive developer portfolio website built with an **Obsidian Bento SaaS aesthetic** (Deep Obsidian, Electric Indigo & Emerald).
+A modern, clean, high-contrast developer portfolio website built with a **Clean Light Split-Layout aesthetic** (Crisp White, Soft Slate Gray & Royal Blue).
 
 <p align="center">
   <img src="assets/portfolio_ai_demo.gif" width="100%" alt="Shivam Soni Portfolio Showcase" />
@@ -30,7 +30,7 @@ A modern, high-performance, ultra-interactive developer portfolio website built 
   - **Web Development Virtual Internship Offer** (CodSoft)
 - 🔊 **Web Audio API SFX:** Zero-latency sci-fi synthesized sound effects on hover and click with a navbar audio mute toggle.
 - 🎬 **AI Guided Walkthrough Tour:** One-click cinematic presentation that scrolls, spotlights, and demonstrates key features step-by-step.
-- 🎨 **3 Obsidian Bento Themes:** Switch on-the-fly between *Indigo Obsidian*, *Emerald Slate*, and *Rose Obsidian*.
+- 🎨 **3 Clean Light Themes:** Switch on-the-fly between *Royal Blue*, *Emerald*, and *Violet*.
 
 ---
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="indigo">
+<html lang="en" data-theme="blue">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,22 +11,18 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
   <link rel="stylesheet" href="css/style.css">
   
   <!-- Favicon / Tab Icon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%236366f1%22/><text x=%2250%25%22 y=%2268%25%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2252%22 font-family=%22sans-serif%22 font-weight=%22bold%22>S</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%232563eb%22/><text x=%2250%25%22 y=%2268%25%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2250%22 font-family=%22sans-serif%22 font-weight=%22bold%22>S</text></svg>">
 </head>
 <body>
 
   <!-- Top Scroll Progress Bar -->
   <div id="scroll-progress-bar"></div>
-
-  <!-- Custom Cursor -->
-  <div class="custom-cursor-dot" id="cursor-dot"></div>
-  <div class="custom-cursor-glow" id="cursor-glow"></div>
 
   <!-- Toast Alert -->
   <div class="toast-alert" id="toast-msg">
@@ -38,136 +34,186 @@
     ↑
   </button>
 
-  <!-- =========================================================================
-       Navigation Bar
-       ========================================================================= -->
-  <nav class="navbar" id="navbar">
-    <div class="container">
-      <a href="#" class="brand-logo" id="brand-logo">
-        <span class="brand-mark">SS</span>
-        <span>Shivam Soni<span class="brand-accent-dot">.</span></span>
-      </a>
-
-      <ul class="nav-menu" id="nav-menu">
-        <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#skills" class="nav-link">Skills</a></li>
-        <li><a href="#experience" class="nav-link">Experience</a></li>
-        <li><a href="#projects" class="nav-link">Projects</a></li>
-        <li><a href="#awards" class="nav-link">Credentials</a></li>
-        <li><a href="#contact" class="nav-link">Contact</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <!-- Audio SFX Toggle -->
-        <button class="nav-util-btn sound-toggle-btn" id="sound-toggle-btn" aria-label="Toggle Sound Effects" title="Sound Effects: ON/OFF">
-          <svg id="sound-icon-on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
-          <svg id="sound-icon-off" class="is-hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
-          <span class="sound-text">SFX</span>
-        </button>
-
-        <!-- Command Palette Trigger -->
-        <button class="nav-util-btn cmd-trigger-btn" id="cmd-palette-trigger" aria-label="Open Command Palette (Ctrl+K)" title="Quick Search (Ctrl+K)">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          <span class="cmd-badge">⌘K</span>
-        </button>
-
-        <div class="theme-switcher" title="Select Accent Theme">
-          <button class="theme-dot-btn theme-dot-indigo active" data-set-theme="indigo" aria-label="Indigo Obsidian Theme"></button>
-          <button class="theme-dot-btn theme-dot-emerald" data-set-theme="emerald" aria-label="Emerald Slate Theme"></button>
-          <button class="theme-dot-btn theme-dot-rose" data-set-theme="rose" aria-label="Rose Obsidian Theme"></button>
-        </div>
-
-        <a href="#contact" class="btn-pill" id="nav-cta">Get in touch</a>
-        <button class="hamburger-btn" id="hamburger-toggle" aria-label="Toggle navigation menu">
-          ☰
-        </button>
-      </div>
+  <!-- Mobile Sticky Top Bar -->
+  <header class="mobile-topbar">
+    <a href="#about" class="mobile-brand">
+      <span class="brand-monogram">SS</span>
+      <span>Shivam Soni</span>
+    </a>
+    <div class="mobile-topbar-actions">
+      <button class="nav-util-btn" id="mobile-cmd-trigger" aria-label="Search (Ctrl+K)" title="Search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </button>
+      <button class="nav-util-btn" id="hamburger-toggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
     </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+    <a href="#about" class="mobile-nav-link">About</a>
+    <a href="#experience" class="mobile-nav-link">Experience</a>
+    <a href="#projects" class="mobile-nav-link">Projects</a>
+    <a href="#awards" class="mobile-nav-link">Credentials</a>
+    <a href="#skills" class="mobile-nav-link">Skills</a>
+    <a href="#education" class="mobile-nav-link">Education</a>
+    <a href="#contact" class="mobile-nav-link">Contact</a>
   </nav>
 
   <!-- =========================================================================
-       Hero Section — Obsidian Bento Showcase
+       Split Layout Shell: Sticky Left Sidebar + Scrollable Right Pane
        ========================================================================= -->
-  <section class="hero-section" id="hero">
-    <canvas id="hero-canvas"></canvas>
-    
-    <div class="container">
-      <div class="hero-bento">
+  <div class="split-shell">
 
-        <!-- Bento 1: Main Narrative & CTAs (span 8) -->
-        <div class="bento-card hero-main-card reveal spotlight-card">
-          <div class="hero-top-meta">
-            <div class="hero-status-pill">
-              <span class="status-dot-pulse"></span> Available for Opportunities · 2027 Grad
-            </div>
-            <span class="hero-class-tag">B.Tech CSE (Data Science) · GCET</span>
+    <!-- LEFT STICKY SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <!-- Profile Identity -->
+        <div class="sidebar-profile">
+          <div class="profile-photo-frame">
+            <img src="assets/profile.jpg" alt="Shivam Soni" class="profile-img" id="profile-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'200\' viewBox=\'0 0 200 200\'><rect width=\'200\' height=\'200\' fill=\'%23eff6ff\'/><text x=\'50%25\' y=\'54%25\' dominant-baseline=\'middle\' text-anchor=\'middle\' fill=\'%232563eb\' font-size=\'52\' font-family=\'sans-serif\' font-weight=\'bold\'>SS</text></svg>'">
+            <span class="profile-online-dot" title="Available for Opportunities"></span>
           </div>
-
           <div>
-            <div class="hero-name-eyebrow">Shivam Soni</div>
-            <h1 class="hero-name">Building intelligent <span class="hero-name-accent">software &amp; data</span> systems.</h1>
-            <p class="hero-role-desc">
-              Final-year <strong>B.Tech CSE (Data Science)</strong> student at <strong>Galgotias College of Engineering and Technology</strong> — crafting production-ready web apps, ML pipelines, and scalable APIs with Python, SQL, FastAPI, Django, and React.
-            </p>
+            <h1 class="sidebar-name">Shivam Soni</h1>
+            <div class="sidebar-role">Data Science &amp; Full-Stack Engineer</div>
           </div>
+        </div>
 
-          <div class="hero-actions">
-            <a href="assets/resume.pdf" class="btn-primary" id="btn-download-resume" download="Shivam_Soni_Resume.pdf">
-              <span>↓</span> Download Resume
-            </a>
-            <a href="#projects" class="btn-secondary" id="btn-view-projects">
-              View Projects <span>→</span>
-            </a>
-            <button class="btn-secondary btn-tour interactive" id="btn-start-tour">
-              <span>▶</span> AI Guided Tour
+        <p class="sidebar-bio">
+          B.Tech CSE (Data Science) final-year student at Galgotias College · Greater Noida, India. Building ML systems, APIs &amp; modern web apps.
+        </p>
+
+        <div class="availability-pill">
+          <span class="status-dot-pulse"></span> Open to internships &amp; FTE · 2027
+        </div>
+
+        <div class="sidebar-cta-row">
+          <a href="assets/resume.pdf" class="btn-primary" id="btn-download-resume" download="Shivam_Soni_Resume.pdf">
+            ↓ Resume PDF
+          </a>
+          <a href="#contact" class="btn-secondary" id="nav-cta">Contact</a>
+        </div>
+
+        <!-- Vertical Navigation -->
+        <nav class="sidebar-nav" id="nav-menu" aria-label="Section navigation">
+          <a href="#about" class="nav-link active">
+            <span class="nav-link-left"><span class="nav-link-num">01</span> About</span>
+            <span>→</span>
+          </a>
+          <a href="#experience" class="nav-link">
+            <span class="nav-link-left"><span class="nav-link-num">02</span> Experience</span>
+            <span>→</span>
+          </a>
+          <a href="#projects" class="nav-link">
+            <span class="nav-link-left"><span class="nav-link-num">03</span> Projects</span>
+            <span>→</span>
+          </a>
+          <a href="#awards" class="nav-link">
+            <span class="nav-link-left"><span class="nav-link-num">04</span> Credentials</span>
+            <span>→</span>
+          </a>
+          <a href="#skills" class="nav-link">
+            <span class="nav-link-left"><span class="nav-link-num">05</span> Skills</span>
+            <span>→</span>
+          </a>
+          <a href="#education" class="nav-link">
+            <span class="nav-link-left"><span class="nav-link-num">06</span> Education</span>
+            <span>→</span>
+          </a>
+          <a href="#contact" class="nav-link">
+            <span class="nav-link-left"><span class="nav-link-num">07</span> Contact</span>
+            <span>→</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: Utilities & Socials -->
+      <div class="sidebar-footer">
+        <div class="sidebar-utils-row">
+          <div class="util-group">
+            <button class="nav-util-btn" id="cmd-palette-trigger" aria-label="Open Command Palette (Ctrl+K)" title="Quick Search (Ctrl+K)">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <span>⌘K</span>
+            </button>
+            <button class="nav-util-btn" id="sound-toggle-btn" aria-label="Toggle Sound Effects" title="Sound Effects">
+              <svg id="sound-icon-on" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+              <svg id="sound-icon-off" class="is-hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+            </button>
+            <button class="nav-util-btn" id="btn-start-tour" title="Start Guided Tour">
+              <span>▶ Tour</span>
             </button>
           </div>
 
-          <div class="hero-metrics-strip">
-            <div class="metric-pod">
-              <span class="stat-val" data-counter="110" data-suffix="+">110+</span>
-              <span class="stat-lbl">LeetCode Solved</span>
-            </div>
-            <div class="metric-pod">
-              <span class="stat-val" data-counter="20">20</span>
-              <span class="stat-lbl">Deployed Repos</span>
-            </div>
-            <div class="metric-pod">
-              <span class="stat-val" data-counter="8">8</span>
-              <span class="stat-lbl">Verified Certs</span>
-            </div>
-            <div class="metric-pod">
-              <span class="stat-val" data-counter="7" data-suffix="+">7+</span>
-              <span class="stat-lbl">CGPA / 10</span>
-            </div>
+          <div class="theme-switcher" title="Accent Color">
+            <button class="theme-dot-btn theme-dot-blue active" data-set-theme="blue" aria-label="Royal Blue Theme"></button>
+            <button class="theme-dot-btn theme-dot-emerald" data-set-theme="emerald" aria-label="Emerald Theme"></button>
+            <button class="theme-dot-btn theme-dot-violet" data-set-theme="violet" aria-label="Violet Theme"></button>
           </div>
         </div>
 
-        <!-- Bento 2: Clean Portrait Card (span 4) -->
-        <div class="profile-card reveal tilt-card spotlight-card" id="hero-profile-card">
-          <div class="profile-img-wrap">
-            <img src="assets/profile.jpg" alt="Shivam Soni" class="profile-img" id="profile-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'400\' viewBox=\'0 0 400 400\'><rect width=\'400\' height=\'400\' fill=\'%2311131a\'/><text x=\'50%25\' y=\'50%25\' dominant-baseline=\'middle\' text-anchor=\'middle\' fill=\'%23818cf8\' font-size=\'48\' font-family=\'sans-serif\'>SS</text></svg>'">
-            <div class="profile-overlay-bar">
-              <div class="badge-location">
-                <span class="badge-dot"></span> Greater Noida, IN
-              </div>
-              <div class="profile-social-mini">
-                <a href="https://github.com/Shivam95800" target="_blank" rel="noopener noreferrer" class="mini-icon-link" title="GitHub" aria-label="GitHub">GH</a>
-                <a href="https://www.linkedin.com/in/shivamsonitech" target="_blank" rel="noopener noreferrer" class="mini-icon-link" title="LinkedIn" aria-label="LinkedIn">in</a>
-              </div>
-            </div>
+        <div class="sidebar-socials">
+          <a href="https://github.com/Shivam95800" target="_blank" rel="noopener noreferrer" class="social-pill-link">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/shivamsonitech" target="_blank" rel="noopener noreferrer" class="social-pill-link">LinkedIn ↗</a>
+          <a href="mailto:shivam301102@gmail.com" class="social-pill-link">Email</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT SCROLLABLE CONTENT PANE -->
+    <main class="main-pane">
+
+      <!-- =================================================================
+           01. About / Overview Section
+           ================================================================= -->
+      <section class="content-section" id="about">
+        <div class="section-eyebrow">01 · Overview</div>
+        <h2 class="hero-headline">Building intelligent <span>web &amp; data</span> systems with clean engineering.</h2>
+
+        <div class="intro-paragraphs">
+          <p>
+            I am a final-year <strong>B.Tech CSE (Data Science)</strong> student at <strong>Galgotias College of Engineering and Technology</strong>, focused on turning raw data into reliable insights and shipping production-ready web software using <strong>Python, SQL, Machine Learning, FastAPI, Django, and React</strong>.
+          </p>
+          <p>
+            I have completed <strong>3 internships</strong> — most recently in Emerging Technologies (Agentic AI, Cyber Security &amp; Quantum Computing) with <strong>Edunet Foundation × AICTE &amp; IBM SkillsBuild</strong> — solved <strong>110+ LeetCode problems</strong>, and hold <strong>8 verified credentials</strong> including Oracle OCI AI, Wipro TalentNext, and NPTEL (IIT Madras).
+          </p>
+        </div>
+
+        <div class="intro-chips">
+          <span class="chip">Python &amp; SQL</span>
+          <span class="chip">Machine Learning</span>
+          <span class="chip">FastAPI &amp; Django REST</span>
+          <span class="chip">React &amp; Next.js</span>
+          <span class="chip">Docker &amp; Cloud</span>
+          <span class="chip">DSA in Java</span>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-block">
+            <span class="stat-val" data-counter="110" data-suffix="+">110+</span>
+            <span class="stat-lbl">LeetCode Solved</span>
+          </div>
+          <div class="stat-block">
+            <span class="stat-val" data-counter="20">20</span>
+            <span class="stat-lbl">Deployed Projects</span>
+          </div>
+          <div class="stat-block">
+            <span class="stat-val" data-counter="8">8</span>
+            <span class="stat-lbl">Verified Certificates</span>
+          </div>
+          <div class="stat-block">
+            <span class="stat-val" data-counter="7" data-suffix="+">7+</span>
+            <span class="stat-lbl">B.Tech CGPA / 10</span>
           </div>
         </div>
 
-        <!-- Bento 3: Interactive Python/SQL Terminal (span 7) -->
-        <div class="terminal-window reveal spotlight-card" id="hero-terminal">
+        <!-- Interactive Python/SQL Terminal Card -->
+        <div class="terminal-window" id="hero-terminal">
           <div class="terminal-header">
             <div class="terminal-dots">
               <span class="terminal-dot dot-red"></span>
               <span class="terminal-dot dot-yellow"></span>
               <span class="terminal-dot dot-green"></span>
             </div>
-
             <div class="terminal-tabs">
               <button class="terminal-tab-btn active" data-tab="intro">intro.py</button>
               <button class="terminal-tab-btn" data-tab="models">models.py</button>
@@ -180,11 +226,10 @@
             <button class="terminal-cmd-btn" data-exec="predict">▶ ds.predict()</button>
             <button class="terminal-cmd-btn" data-exec="skills">▶ ds.skills()</button>
             <button class="terminal-cmd-btn" data-exec="stats">▶ ds.stats()</button>
-            <button class="terminal-cmd-btn" data-exec="clear" style="color: var(--text-dim);">✕ clear</button>
+            <button class="terminal-cmd-btn" data-exec="clear" style="color: #94a3b8;">✕ clear</button>
           </div>
 
           <div class="terminal-body" id="terminal-screen-body">
-            <!-- Pane 1: intro.py -->
             <div class="terminal-pane active" id="pane-intro">
               <div class="code-line">
                 <span class="code-prompt">&gt;&gt;&gt;</span>
@@ -194,12 +239,11 @@
                 <span class="code-prompt">&gt;&gt;&gt;</span>
                 <span class="code-var">ds</span>.<span class="typewriter-text" id="typewriter-output"></span><span class="cursor"></span>
               </div>
-
               <div class="terminal-result-box" id="terminal-result">
                 <div class="result-row">
                   <span class="result-key">role</span>
                   <span class="result-arrow">→</span>
-                  <span class="result-val">Data Science student</span>
+                  <span class="result-val">Data Science &amp; Full-Stack Engineer</span>
                 </div>
                 <div class="result-row">
                   <span class="result-key">stack</span>
@@ -214,401 +258,113 @@
               </div>
             </div>
 
-            <!-- Pane 2: models.py -->
             <div class="terminal-pane" id="pane-models">
               <div class="code-line"><span class="code-comment"># Neural / Vision Pipeline</span></div>
               <div class="code-line"><span class="code-keyword">class</span> <span class="code-fn">AIAttendance</span>:</div>
               <div class="code-line">&nbsp;&nbsp;<span class="code-keyword">def</span> <span class="code-fn">__init__</span>(self, model=<span class="code-str">"Facenet512"</span>):</div>
               <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;self.detector = <span class="code-fn">cv2.CascadeClassifier</span>()</div>
               <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;self.voice_verifier = <span class="code-fn">SpeechEngine</span>()</div>
-              <div class="code-line"><br></div>
               <div class="code-line">&nbsp;&nbsp;<span class="code-keyword">def</span> <span class="code-fn">verify_and_log</span>(self, frame):</div>
-              <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;match = self.<span class="code-fn">match_embeddings</span>(frame)</div>
               <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> {<span class="code-str">"status"</span>: <span class="code-str">"Verified"</span>, <span class="code-str">"acc"</span>: <span class="code-str">"99.2%"</span>}</div>
             </div>
 
-            <!-- Pane 3: query.sql -->
             <div class="terminal-pane" id="pane-query">
               <div class="code-line"><span class="code-comment">-- Candidate Evaluation Pipeline</span></div>
               <div class="code-line"><span class="code-keyword">SELECT</span> name, cgpa, leetcode_solved</div>
               <div class="code-line"><span class="code-keyword">FROM</span> data_science_candidates</div>
               <div class="code-line"><span class="code-keyword">WHERE</span> graduation = <span class="code-str">'2027'</span></div>
-              <div class="code-line">&nbsp;&nbsp;<span class="code-keyword">AND</span> leetcode_solved &gt;= <span class="code-var">110</span></div>
-              <div class="code-line">&nbsp;&nbsp;<span class="code-keyword">AND</span> skills <span class="code-keyword">LIKE</span> <span class="code-str">'%ML%'</span>;</div>
-              <div class="code-line"><br></div>
+              <div class="code-line">&nbsp;&nbsp;<span class="code-keyword">AND</span> leetcode_solved &gt;= <span class="code-var">110</span>;</div>
               <div class="code-line"><span class="code-comment">-- Output: [Shivam Soni | 7+ CGPA | 110+]</span></div>
             </div>
           </div>
         </div>
+      </section>
 
-        <!-- Bento 4: Spotlight Highlights Card (span 5) -->
-        <div class="bento-card hero-highlights-card reveal spotlight-card">
-          <div class="highlights-label">
-            <span>Latest Highlights</span>
-            <span>3 Internships · 2026</span>
-          </div>
-
-          <a href="assets/certificates/edunet-ibm-skillsbuild-internship-certificate.pdf" target="_blank" rel="noopener noreferrer" class="highlight-item">
-            <div>
-              <div class="highlight-tag">Latest Internship · Nov–Dec 2026</div>
-              <div class="highlight-title">Edunet × AICTE · IBM SkillsBuild</div>
-              <div class="highlight-sub">Agentic AI, Cyber Security &amp; Quantum Computing</div>
-            </div>
-            <span class="highlight-arrow">↗</span>
-          </a>
-
-          <a href="https://kestrel-warranty-detection.onrender.com" target="_blank" rel="noopener noreferrer" class="highlight-item">
-            <div>
-              <div class="highlight-tag indigo">Flagship AI Project</div>
-              <div class="highlight-title">Kestrel Warranty Claim Detection</div>
-              <div class="highlight-sub">FastAPI · Scikit-Learn · Docker · Live on Render</div>
-            </div>
-            <span class="highlight-arrow">↗</span>
-          </a>
-
-          <a href="#awards" class="highlight-item">
-            <div>
-              <div class="highlight-tag">Verified Credentials</div>
-              <div class="highlight-title">Oracle OCI AI · Wipro · NPTEL IIT Madras</div>
-              <div class="highlight-sub">8 official PDFs ready to view</div>
-            </div>
-            <span class="highlight-arrow">→</span>
-          </a>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       About Section — Asymmetric Bento Grid
-       ========================================================================= -->
-  <section class="section" id="about">
-    <div class="container">
-      <div class="about-bento">
-        
-        <!-- Left: Narrative Card (span 7) -->
-        <div class="about-narrative-card reveal spotlight-card">
+      <!-- =================================================================
+           02. Experience Section — Editorial Rows
+           ================================================================= -->
+      <section class="content-section" id="experience">
+        <div class="section-header reveal">
           <div>
-            <div class="section-eyebrow">About</div>
-            <h2 class="section-heading">A little context</h2>
+            <div class="section-eyebrow">02 · Experience</div>
+            <h2 class="section-heading">Internships &amp; Work</h2>
+            <p class="section-subtitle">Hands-on industry and collaborative training across AI, cloud, and full-stack web engineering.</p>
           </div>
-          <p>
-            I am a final-year <strong>B.Tech CSE (Data Science)</strong> student at <strong>Galgotias College of Engineering and Technology</strong>. My primary work centers on transforming raw data into actionable insights through <strong>Python, SQL, Machine Learning, and Exploratory Data Analysis</strong>.
-          </p>
-          <p>
-            As an aspiring full-stack developer and AI/ML enthusiast, I thrive on tackling algorithmic challenges with <strong>110+ LeetCode problems solved</strong> and hold certifications from <strong>Edunet × IBM SkillsBuild, Oracle OCI AI, Wipro TalentNext, and NPTEL (IIT Madras)</strong>. I build intelligent web applications that bridge data pipelines with clean, user-centric interfaces.
-          </p>
-          
-          <div class="chip-group">
-            <span class="chip">Analytical Thinking</span>
-            <span class="chip">Problem Solving</span>
-            <span class="chip">Attention to Detail</span>
-            <span class="chip">C · Java · Python</span>
-            <span class="chip">Data Structures &amp; Algorithms</span>
-          </div>
+          <span class="section-meta-badge">3 Completed</span>
         </div>
 
-        <!-- Right: Candidate Metadata Card (span 5) -->
-        <div class="info-card reveal spotlight-card">
-          <div class="info-card-header">
-            <span>Candidate Profile</span>
-            <span style="color: var(--accent-secondary);">● Verified</span>
-          </div>
-          <ul class="info-list">
-            <li class="info-row">
-              <span class="info-label">Name</span>
-              <span class="info-value">Shivam Soni</span>
-            </li>
-            <li class="info-row">
-              <span class="info-label">Focus</span>
-              <span class="info-value">Data Science &amp; Full-Stack</span>
-            </li>
-            <li class="info-row">
-              <span class="info-label">Degree</span>
-              <span class="info-value">B.Tech CSE (DS)</span>
-            </li>
-            <li class="info-row">
-              <span class="info-label">Institute</span>
-              <span class="info-value">Galgotias College of Eng. &amp; Tech.</span>
-            </li>
-            <li class="info-row">
-              <span class="info-label">Grad. Year</span>
-              <span class="info-value">2027</span>
-            </li>
-            <li class="info-row">
-              <span class="info-label">Location</span>
-              <span class="info-value">Greater Noida, India</span>
-            </li>
-            <li class="info-row">
-              <span class="info-label">Email</span>
-              <span class="info-value"><a href="mailto:shivam301102@gmail.com">shivam301102@gmail.com</a></span>
-            </li>
-            <li class="info-row">
-              <span class="info-label">Phone</span>
-              <span class="info-value"><a href="tel:+919580015881">+91 95800 15881</a></span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Bottom 3 Pillar Bento Cards -->
-        <div class="about-pillar-card reveal spotlight-card">
-          <div class="pillar-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M16 14H8a4 4 0 0 0-4 4v2h16v-2a4 4 0 0 0-4-4z"/></svg>
-          </div>
-          <h3 class="pillar-title">AI &amp; Data Science</h3>
-          <p class="pillar-desc">Scikit-Learn modeling, OpenCV vision pipelines, NLP summarization, and Agentic AI prototypes built for real workflows.</p>
-        </div>
-
-        <div class="about-pillar-card reveal spotlight-card">
-          <div class="pillar-icon emerald">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-          </div>
-          <h3 class="pillar-title">Full-Stack Systems</h3>
-          <p class="pillar-desc">End-to-end applications across FastAPI, Django REST, React/Next.js, Node.js, PostgreSQL, MongoDB, and Docker deployments.</p>
-        </div>
-
-        <div class="about-pillar-card reveal spotlight-card">
-          <div class="pillar-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-          </div>
-          <h3 class="pillar-title">DSA &amp; Engineering Rigor</h3>
-          <p class="pillar-desc">110+ LeetCode problems solved in Java and Python with a focus on clean architecture, automated testing, and reliable deployments.</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       Skills Section
-       ========================================================================= -->
-  <section class="section" id="skills">
-    <div class="container">
-      <div class="section-header-row reveal">
-        <div>
-          <div class="section-eyebrow">Skills</div>
-          <h2 class="section-heading">Technical Arsenal</h2>
-          <p class="section-subtitle">Categorized competencies spanning data science, machine learning models, and modern web architectures.</p>
-        </div>
-        <span class="section-count-badge">4 Domains · 19 Skills</span>
-      </div>
-
-      <!-- Category Filter Tabs -->
-      <div class="skills-filter-bar reveal">
-        <button class="filter-pill-btn active" data-filter="all">All Skills (19)</button>
-        <button class="filter-pill-btn" data-filter="model">ML &amp; AI</button>
-        <button class="filter-pill-btn" data-filter="languages">Languages &amp; SQL</button>
-        <button class="filter-pill-btn" data-filter="web">Full-Stack Web</button>
-        <button class="filter-pill-btn" data-filter="analytics">Data Analytics</button>
-      </div>
-
-      <div class="skills-grid">
-        
-        <!-- Card 1: Languages -->
-        <div class="skill-card reveal spotlight-card" data-category="languages">
-          <div class="skill-card-head">
-            <span class="dtype-annotation">languages</span>
-            <span class="skill-count-pill">4 skills</span>
-          </div>
-          <h3 class="skill-title">Programming &amp; Querying</h3>
-          <div class="skill-tags">
-            <span class="skill-pill">Java</span>
-            <span class="skill-pill">SQL</span>
-            <span class="skill-pill">Python</span>
-            <span class="skill-pill">C</span>
-          </div>
-        </div>
-
-        <!-- Card 2: ML & AI -->
-        <div class="skill-card reveal spotlight-card" data-category="model">
-          <div class="skill-card-head">
-            <span class="dtype-annotation">ai &amp; ml</span>
-            <span class="skill-count-pill">6 skills</span>
-          </div>
-          <h3 class="skill-title">Machine Learning &amp; AI</h3>
-          <div class="skill-tags">
-            <span class="skill-pill">Machine Learning</span>
-            <span class="skill-pill">Artificial Intelligence</span>
-            <span class="skill-pill">Model Building</span>
-            <span class="skill-pill">Groq / LLM APIs</span>
-            <span class="skill-pill">Computer Vision</span>
-            <span class="skill-pill">Face Recognition</span>
-          </div>
-        </div>
-
-        <!-- Card 3: Full-Stack -->
-        <div class="skill-card reveal spotlight-card" data-category="web">
-          <div class="skill-card-head">
-            <span class="dtype-annotation">full-stack</span>
-            <span class="skill-count-pill">4 skills</span>
-          </div>
-          <h3 class="skill-title">Full-Stack Development</h3>
-          <div class="skill-tags">
-            <span class="skill-pill">HTML</span>
-            <span class="skill-pill">CSS</span>
-            <span class="skill-pill">JavaScript</span>
-            <span class="skill-pill">Flask</span>
-          </div>
-        </div>
-
-        <!-- Card 4: Analytics -->
-        <div class="skill-card reveal spotlight-card" data-category="analytics">
-          <div class="skill-card-head">
-            <span class="dtype-annotation">analytics</span>
-            <span class="skill-count-pill">5 skills</span>
-          </div>
-          <h3 class="skill-title">Data Analysis &amp; Statistics</h3>
-          <div class="skill-tags">
-            <span class="skill-pill">Data Cleaning</span>
-            <span class="skill-pill">EDA</span>
-            <span class="skill-pill">Descriptive Statistics</span>
-            <span class="skill-pill">Data Analytics</span>
-            <span class="skill-pill">Insight Generation</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       Education & Experience Timelines
-       ========================================================================= -->
-  <section class="section" id="education">
-    <div class="container">
-      <div class="timeline-section-grid">
-        
-        <!-- Column 1: Education -->
-        <div class="timeline-col-panel reveal">
-          <div class="section-eyebrow">Education</div>
-          <h2 class="timeline-column-title">Academic Journey</h2>
-          
-          <div class="timeline-wrapper">
-            
-            <!-- Item 1: B.Tech -->
-            <div class="timeline-item">
-              <div class="timeline-node">1</div>
-              <div class="timeline-content-card spotlight-card">
-                <span class="timeline-date-badge">2023 – 2027 · Pursuing</span>
-                <h3 class="timeline-title">B.Tech in Computer Science (Data Science)</h3>
-                <div class="timeline-subtitle">Galgotias College of Engineering and Technology</div>
-                <div class="timeline-meta">CGPA: 7+ / 10</div>
-              </div>
+        <div class="editorial-list">
+          <article class="editorial-row reveal">
+            <div class="editorial-date">
+              Nov – Dec 2026<br>
+              <span class="editorial-duration">4 Weeks</span>
             </div>
-
-            <!-- Item 2: 12th Grade -->
-            <div class="timeline-item">
-              <div class="timeline-node">2</div>
-              <div class="timeline-content-card spotlight-card">
-                <span class="timeline-date-badge">2021 · Completed</span>
-                <h3 class="timeline-title">12th Grade (Senior Secondary)</h3>
-                <div class="timeline-subtitle">RLS Convent Senior Secondary School</div>
-                <div class="timeline-meta">Score: 90.1%</div>
-              </div>
+            <div>
+              <h3 class="editorial-title">Emerging Technologies Intern</h3>
+              <div class="editorial-org">Edunet Foundation × AICTE · IBM SkillsBuild</div>
+              <ul class="editorial-bullets">
+                <li>Completed a 4-week internship (13 November – 11 December 2026) in Agentic AI, Cyber Security, and Quantum Computing.</li>
+                <li>Leveraged IBM SkillsBuild, IBM Cloud, and IBM BoB for hands-on training and technical exploration.</li>
+                <li>Developed an industry-relevant project in Artificial Intelligence and Cloud Computing.</li>
+              </ul>
+              <a href="assets/certificates/edunet-ibm-skillsbuild-internship-certificate.pdf" target="_blank" rel="noopener noreferrer" class="badge-btn accent-btn interactive">
+                📄 View Completion Certificate (PDF) ↗
+              </a>
             </div>
+          </article>
 
-            <!-- Item 3: 10th Grade -->
-            <div class="timeline-item">
-              <div class="timeline-node">3</div>
-              <div class="timeline-content-card spotlight-card">
-                <span class="timeline-date-badge">2019 · Completed</span>
-                <h3 class="timeline-title">10th Grade (Secondary)</h3>
-                <div class="timeline-subtitle">RLS Convent Senior Secondary School</div>
-                <div class="timeline-meta">Score: 80.1%</div>
-              </div>
+          <article class="editorial-row reveal">
+            <div class="editorial-date">
+              Jul – Sept 2026<br>
+              <span class="editorial-duration">2 Months</span>
             </div>
+            <div>
+              <h3 class="editorial-title">Web Development Intern</h3>
+              <div class="editorial-org">WAFI Media Marketing Solutions Pvt. Ltd. (Noida)</div>
+              <ul class="editorial-bullets">
+                <li>Successfully completed a 2-month Web Development internship from 22 July 2026 to 22 September 2026.</li>
+                <li>Gained hands-on exposure to web development workflows and professional production environments.</li>
+                <li>Strengthened practical frontend/web engineering skills and delivered assigned development tasks.</li>
+              </ul>
+              <a href="assets/certificates/wafi-media-internship-certificate.pdf" target="_blank" rel="noopener noreferrer" class="badge-btn accent-btn interactive">
+                📄 View Completion Certificate (PDF) ↗
+              </a>
+            </div>
+          </article>
 
+          <article class="editorial-row reveal">
+            <div class="editorial-date">
+              Sept 2025<br>
+              <span class="editorial-duration">4 Weeks</span>
+            </div>
+            <div>
+              <h3 class="editorial-title">Web Development Intern</h3>
+              <div class="editorial-org">CodSoft (Virtual Internship)</div>
+              <ul class="editorial-bullets">
+                <li>Completed a 4-week virtual internship, building 3 responsive web projects using HTML, CSS, and JavaScript.</li>
+                <li>Designed and deployed all 3 projects live on Vercel with clean layouts and cross-device compatibility.</li>
+                <li>Delivered every assigned task on time while maintaining consistent code quality.</li>
+              </ul>
+              <a href="assets/certificates/codsoft-internship-offer-letter.pdf" target="_blank" rel="noopener noreferrer" class="badge-btn interactive">
+                📄 View Offer Letter (PDF) ↗
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           03. Projects Section
+           ================================================================= -->
+      <section class="content-section" id="projects">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">03 · Projects</div>
+            <h2 class="section-heading">Featured Works &amp; Repositories</h2>
+            <p class="section-subtitle">Real-world systems across AI/ML, computer vision, NLP, full-stack web apps, and Java DSA.</p>
           </div>
+          <span class="section-meta-badge">20 Deployed Repos</span>
         </div>
-
-        <!-- Column 2: Experience -->
-        <div class="timeline-col-panel reveal" id="experience">
-          <div class="section-eyebrow">Experience</div>
-          <h2 class="timeline-column-title">Work Experience</h2>
-
-          <div class="timeline-wrapper">
-            
-            <!-- Item 1: Edunet Foundation / IBM SkillsBuild -->
-            <div class="timeline-item">
-              <div class="timeline-node">1</div>
-              <div class="timeline-content-card spotlight-card">
-                <span class="timeline-date-badge">Nov – Dec 2026 · 4 Weeks</span>
-                <h3 class="timeline-title">Emerging Technologies Intern</h3>
-                <div class="timeline-subtitle">Edunet Foundation × AICTE · IBM SkillsBuild</div>
-                <ul class="timeline-bullets">
-                  <li>Completed a 4-week internship (13 November – 11 December 2026) in Agentic AI, Cyber Security, and Quantum Computing.</li>
-                  <li>Leveraged IBM SkillsBuild, IBM Cloud, and IBM BoB for hands-on training and technical exploration.</li>
-                  <li>Developed an industry-relevant project in Artificial Intelligence and Cloud Computing.</li>
-                </ul>
-                <div style="margin-top: 14px;">
-                  <a href="assets/certificates/edunet-ibm-skillsbuild-internship-certificate.pdf" target="_blank" rel="noopener noreferrer" class="badge-btn interactive" style="font-size: 0.78rem;">
-                    <span>📄 View Completion Certificate (PDF)</span> ↗
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Item 2: WAFI Media -->
-            <div class="timeline-item">
-              <div class="timeline-node">2</div>
-              <div class="timeline-content-card spotlight-card">
-                <span class="timeline-date-badge">Jul – Sept 2026 · 2 Months</span>
-                <h3 class="timeline-title">Web Development Intern</h3>
-                <div class="timeline-subtitle">WAFI Media Marketing Solutions Pvt. Ltd. (Noida)</div>
-                <ul class="timeline-bullets">
-                  <li>Successfully completed a 2-month Web Development internship from 22 July 2026 to 22 September 2026.</li>
-                  <li>Gained hands-on exposure to web development workflows and professional production environments.</li>
-                  <li>Strengthened practical frontend/web engineering skills and delivered assigned development tasks.</li>
-                </ul>
-                <div style="margin-top: 14px;">
-                  <a href="assets/certificates/wafi-media-internship-certificate.pdf" target="_blank" rel="noopener noreferrer" class="badge-btn interactive" style="font-size: 0.78rem;">
-                    <span>📄 View Completion Certificate (PDF)</span> ↗
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Item 3: CodSoft -->
-            <div class="timeline-item">
-              <div class="timeline-node">3</div>
-              <div class="timeline-content-card spotlight-card">
-                <span class="timeline-date-badge">Sept 2025 · 4 Weeks</span>
-                <h3 class="timeline-title">Web Development Intern</h3>
-                <div class="timeline-subtitle">CodSoft (Virtual Internship)</div>
-                <ul class="timeline-bullets">
-                  <li>Completed a 4-week virtual internship, building 3 responsive web projects using HTML, CSS, and JavaScript.</li>
-                  <li>Designed and deployed all 3 projects live on Vercel, ensuring clean UI, proper layouts, and cross-device compatibility.</li>
-                  <li>Delivered every assigned task on time, maintaining consistent code quality across all 3 projects.</li>
-                </ul>
-                <div style="margin-top: 14px;">
-                  <a href="assets/certificates/codsoft-internship-offer-letter.pdf" target="_blank" rel="noopener noreferrer" class="badge-btn interactive" style="font-size: 0.78rem;">
-                    <span>📄 View Offer Letter (PDF)</span> ↗
-                  </a>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       Projects Section
-       ========================================================================= -->
-  <section class="section" id="projects">
-    <div class="container">
-      <div class="section-header-row reveal">
-        <div>
-          <div class="section-eyebrow">Projects</div>
-          <h2 class="section-heading">Featured Works &amp; Repositories</h2>
-          <p class="section-subtitle">Real-world systems combining AI, face recognition, NLP text summarization, full-stack web platforms, and data structures.</p>
-        </div>
-        <span class="section-count-badge">2 Featured · 20 Live Repos</span>
-      </div>
 
       <!-- Interactive Projects Toolbar (Filter Tabs + Real-Time Search) -->
       <div class="projects-toolbar reveal">
@@ -1200,7 +956,7 @@
               <span class="project-year">2026</span>
               <span class="project-category">Interactive Portfolio</span>
             </div>
-            <h3 class="project-title">Obsidian Bento Developer Portfolio</h3>
+            <h3 class="project-title">Clean Light Split-Layout Portfolio</h3>
             <p class="project-desc">
               Current flagship portfolio featuring a Python/SQL terminal REPL, Ctrl+K command palette, AI chat assistant, Web Audio SFX, 3 themes, and guided tour.
             </p>
@@ -1262,22 +1018,20 @@
         </div>
 
       </div>
-    </div>
-  </section>
+      </section>
 
-  <!-- =========================================================================
-       Awards & Certifications Section
-       ========================================================================= -->
-  <section class="section" id="awards">
-    <div class="container">
-      <div class="section-header-row reveal">
-        <div>
-          <div class="section-eyebrow">Credentials</div>
-          <h2 class="section-heading">Certifications &amp; Internships</h2>
-          <p class="section-subtitle">Verified milestones in Agentic AI, cloud architectures, machine learning, and industry training — all with direct PDF access.</p>
+      <!-- =================================================================
+           04. Credentials & Certifications
+           ================================================================= -->
+      <section class="content-section" id="awards">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">04 · Credentials</div>
+            <h2 class="section-heading">Certifications &amp; Internships</h2>
+            <p class="section-subtitle">Verified milestones in Agentic AI, cloud architectures, machine learning, and industry training.</p>
+          </div>
+          <span class="section-meta-badge">8 Verified PDFs</span>
         </div>
-        <span class="section-count-badge">8 Verified PDFs</span>
-      </div>
 
       <div class="awards-grid">
 
@@ -1432,21 +1186,152 @@
         </div>
 
       </div>
-    </div>
-  </section>
+      </section>
 
-  <!-- =========================================================================
-       Contact Section
-       ========================================================================= -->
-  <section class="section" id="contact">
-    <div class="container">
-      <div class="section-header-row reveal">
-        <div>
-          <div class="section-eyebrow">Contact</div>
-          <h2 class="section-heading">Let's Connect</h2>
-          <p class="section-subtitle">Open to full-time roles, internship opportunities, and collaborative data science projects.</p>
+      <!-- =================================================================
+           05. Skills Section
+           ================================================================= -->
+      <section class="content-section" id="skills">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">05 · Skills</div>
+            <h2 class="section-heading">Technical Skills</h2>
+            <p class="section-subtitle">Categorized competencies spanning data science, machine learning models, and web development.</p>
+          </div>
+          <span class="section-meta-badge">4 Domains · 19 Skills</span>
         </div>
-      </div>
+
+        <div class="skills-filter-bar reveal">
+          <button class="filter-pill-btn active" data-filter="all">All (19)</button>
+          <button class="filter-pill-btn" data-filter="model">ML &amp; AI</button>
+          <button class="filter-pill-btn" data-filter="languages">Languages &amp; SQL</button>
+          <button class="filter-pill-btn" data-filter="web">Full-Stack Web</button>
+          <button class="filter-pill-btn" data-filter="analytics">Data Analytics</button>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card reveal" data-category="languages">
+            <div class="skill-card-head">
+              <span class="dtype-annotation">Languages</span>
+              <span class="skill-count-pill">4 skills</span>
+            </div>
+            <h3 class="skill-title">Programming &amp; Querying</h3>
+            <div class="skill-tags">
+              <span class="skill-pill">Java</span>
+              <span class="skill-pill">SQL</span>
+              <span class="skill-pill">Python</span>
+              <span class="skill-pill">C</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal" data-category="model">
+            <div class="skill-card-head">
+              <span class="dtype-annotation">AI &amp; ML</span>
+              <span class="skill-count-pill">6 skills</span>
+            </div>
+            <h3 class="skill-title">Machine Learning &amp; AI</h3>
+            <div class="skill-tags">
+              <span class="skill-pill">Machine Learning</span>
+              <span class="skill-pill">Artificial Intelligence</span>
+              <span class="skill-pill">Model Building</span>
+              <span class="skill-pill">Groq / LLM APIs</span>
+              <span class="skill-pill">Computer Vision</span>
+              <span class="skill-pill">Face Recognition</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal" data-category="web">
+            <div class="skill-card-head">
+              <span class="dtype-annotation">Full-Stack</span>
+              <span class="skill-count-pill">4 skills</span>
+            </div>
+            <h3 class="skill-title">Full-Stack Development</h3>
+            <div class="skill-tags">
+              <span class="skill-pill">HTML</span>
+              <span class="skill-pill">CSS</span>
+              <span class="skill-pill">JavaScript</span>
+              <span class="skill-pill">Flask</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal" data-category="analytics">
+            <div class="skill-card-head">
+              <span class="dtype-annotation">Analytics</span>
+              <span class="skill-count-pill">5 skills</span>
+            </div>
+            <h3 class="skill-title">Data Analysis &amp; Statistics</h3>
+            <div class="skill-tags">
+              <span class="skill-pill">Data Cleaning</span>
+              <span class="skill-pill">EDA</span>
+              <span class="skill-pill">Descriptive Statistics</span>
+              <span class="skill-pill">Data Analytics</span>
+              <span class="skill-pill">Insight Generation</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           06. Education Section — Editorial Rows
+           ================================================================= -->
+      <section class="content-section" id="education">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">06 · Education</div>
+            <h2 class="section-heading">Academic Journey</h2>
+          </div>
+        </div>
+
+        <div class="editorial-list">
+          <article class="editorial-row reveal">
+            <div class="editorial-date">
+              2023 – 2027<br>
+              <span class="editorial-duration">Pursuing</span>
+            </div>
+            <div>
+              <h3 class="editorial-title">B.Tech in Computer Science (Data Science)</h3>
+              <div class="editorial-org">Galgotias College of Engineering and Technology, Greater Noida</div>
+              <span class="editorial-score">CGPA: 7+ / 10</span>
+            </div>
+          </article>
+
+          <article class="editorial-row reveal">
+            <div class="editorial-date">
+              2021<br>
+              <span class="editorial-duration">Completed</span>
+            </div>
+            <div>
+              <h3 class="editorial-title">12th Grade (Senior Secondary)</h3>
+              <div class="editorial-org">RLS Convent Senior Secondary School</div>
+              <span class="editorial-score">Score: 90.1%</span>
+            </div>
+          </article>
+
+          <article class="editorial-row reveal">
+            <div class="editorial-date">
+              2019<br>
+              <span class="editorial-duration">Completed</span>
+            </div>
+            <div>
+              <h3 class="editorial-title">10th Grade (Secondary)</h3>
+              <div class="editorial-org">RLS Convent Senior Secondary School</div>
+              <span class="editorial-score">Score: 80.1%</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           07. Contact Section
+           ================================================================= -->
+      <section class="content-section" id="contact">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">07 · Contact</div>
+            <h2 class="section-heading">Let's Connect</h2>
+            <p class="section-subtitle">Open to full-time roles, internship opportunities, and collaborative data science projects.</p>
+          </div>
+        </div>
 
       <div class="contact-grid">
         
@@ -1546,27 +1431,21 @@
         </div>
 
       </div>
-    </div>
-  </section>
+      </section>
 
-  <!-- =========================================================================
-       Footer
-       ========================================================================= -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-copy">
-          © 2026 Shivam Soni. Built with clean code & data-driven precision.
-        </div>
+      <!-- Footer -->
+      <footer class="site-footer">
+        <div class="footer-copy">© 2026 Shivam Soni. Clean code &amp; data-driven engineering.</div>
         <ul class="footer-links">
           <li><a href="https://www.linkedin.com/in/shivamsonitech" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a></li>
           <li><a href="https://github.com/Shivam95800" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a></li>
           <li><a href="https://leetcode.com" target="_blank" rel="noopener noreferrer" class="footer-link">LeetCode</a></li>
           <li><a href="mailto:shivam301102@gmail.com" class="footer-link">Email</a></li>
         </ul>
-      </div>
-    </div>
-  </footer>
+      </footer>
+
+    </main>
+  </div><!-- /.split-shell -->
 
     <!-- =========================================================================
        Spotlight Command Palette (Ctrl + K)

@@ -9,7 +9,7 @@
  *  6. One-Click Copy-to-Clipboard & Toast Alerts
  *  7. Floating Back-to-Top Button
  *  8. Custom Glowing Follow-Cursor
- *  9. Multi-Theme Switcher (Indigo Obsidian, Emerald Slate, Rose Obsidian)
+ *  9. Multi-Theme Switcher (Royal Blue, Emerald, Violet)
  * 10. Interactive 3D Perspective Card Tilt
  * 11. Animated Number Counters
  * 12. IntersectionObserver Scroll Reveal
@@ -87,13 +87,13 @@ function initCustomCursor() {
 /* ==========================================================================
    2. Multi-Theme Switcher
    ========================================================================== */
-let currentThemeColor = '#818cf8';
+let currentThemeColor = '#2563eb';
 
 function initThemeSwitcher() {
   const themeButtons = document.querySelectorAll('.theme-dot-btn');
-  const validThemes = ['indigo', 'emerald', 'rose'];
+  const validThemes = ['blue', 'emerald', 'violet'];
   const stored = localStorage.getItem('shivam_portfolio_theme');
-  const savedTheme = validThemes.includes(stored) ? stored : 'indigo';
+  const savedTheme = validThemes.includes(stored) ? stored : 'blue';
 
   setTheme(savedTheme);
 
@@ -112,9 +112,9 @@ function initThemeSwitcher() {
       btn.classList.toggle('active', btn.getAttribute('data-set-theme') === theme);
     });
 
-    if (theme === 'indigo') currentThemeColor = '#818cf8';
-    else if (theme === 'emerald') currentThemeColor = '#34d399';
-    else if (theme === 'rose') currentThemeColor = '#fb7185';
+    if (theme === 'blue') currentThemeColor = '#2563eb';
+    else if (theme === 'emerald') currentThemeColor = '#059669';
+    else if (theme === 'violet') currentThemeColor = '#7c3aed';
   }
 }
 
@@ -154,30 +154,8 @@ function initCardSpotlights() {
    5. Interactive 3D Perspective Card Tilt
    ========================================================================== */
 function init3DCardTilt() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (window.matchMedia('(pointer: coarse)').matches) return;
-
-  const tiltCards = document.querySelectorAll('.tilt-card');
-
-  tiltCards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-
-      const rotateX = ((y - centerY) / centerY) * -3.5;
-      const rotateY = ((x - centerX) / centerX) * 3.5;
-
-      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`;
-    });
-
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
-    });
-  });
+  // Disabled in Clean Light Split-Layout theme for crisp, steady cards
+  return;
 }
 
 /* ==========================================================================
@@ -589,57 +567,54 @@ function initBackToTop() {
    12. Navigation & Sticky Scroll
    ========================================================================== */
 function initNavbar() {
-  const navbar = document.getElementById('navbar');
   const hamburgerBtn = document.getElementById('hamburger-toggle');
-  const navMenu = document.getElementById('nav-menu');
-  const navLinks = document.querySelectorAll('.nav-link');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+  const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
   const sections = document.querySelectorAll('section[id]');
 
   const handleScroll = () => {
-    if (window.scrollY > 20) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
+    const scrollPos = window.scrollY + 140;
+    let activeId = sections[0]?.getAttribute('id') || 'about';
 
-    const scrollPos = window.scrollY + 130;
     sections.forEach(section => {
       const top = section.offsetTop;
-      const height = section.offsetHeight;
-      const id = section.getAttribute('id');
-
-      if (scrollPos >= top && scrollPos < top + height) {
-        navLinks.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === `#${id}`) {
-            link.classList.add('active');
-          }
-        });
+      if (scrollPos >= top) {
+        activeId = section.getAttribute('id');
       }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`);
     });
   };
 
   window.addEventListener('scroll', handleScroll, { passive: true });
   handleScroll();
 
-  if (hamburgerBtn && navMenu) {
+  if (hamburgerBtn && mobileDrawer) {
     hamburgerBtn.addEventListener('click', () => {
-      const isOpen = navMenu.classList.toggle('is-open');
+      const isOpen = mobileDrawer.classList.toggle('is-open');
       hamburgerBtn.textContent = isOpen ? '✕' : '☰';
-      hamburgerBtn.setAttribute('aria-expanded', isOpen);
+      hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
     });
 
-    navLinks.forEach(link => {
+    mobileDrawer.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
-        navMenu.classList.remove('is-open');
+        mobileDrawer.classList.remove('is-open');
         hamburgerBtn.textContent = '☰';
+        hamburgerBtn.setAttribute('aria-expanded', 'false');
       });
     });
 
     document.addEventListener('click', (e) => {
-      if (!navbar.contains(e.target) && navMenu.classList.contains('is-open')) {
-        navMenu.classList.remove('is-open');
+      if (
+        mobileDrawer.classList.contains('is-open') &&
+        !mobileDrawer.contains(e.target) &&
+        !hamburgerBtn.contains(e.target)
+      ) {
+        mobileDrawer.classList.remove('is-open');
         hamburgerBtn.textContent = '☰';
+        hamburgerBtn.setAttribute('aria-expanded', 'false');
       }
     });
   }
@@ -867,9 +842,9 @@ function initCommandPalette() {
     { title: 'Java DSA & Algorithms Repository', category: 'Projects', icon: '☕', action: () => window.open('https://github.com/Shivam95800/dsa', '_blank') },
 
     // Themes
-    { title: 'Switch to Indigo Obsidian Theme', category: 'Theme', icon: '🟣', action: () => setTheme('indigo') },
-    { title: 'Switch to Emerald Slate Theme', category: 'Theme', icon: '🟢', action: () => setTheme('emerald') },
-    { title: 'Switch to Rose Obsidian Theme', category: 'Theme', icon: '🔴', action: () => setTheme('rose') },
+    { title: 'Switch to Royal Blue Theme', category: 'Theme', icon: '🔵', action: () => setTheme('blue') },
+    { title: 'Switch to Emerald Theme', category: 'Theme', icon: '🟢', action: () => setTheme('emerald') },
+    { title: 'Switch to Violet Theme', category: 'Theme', icon: '🟣', action: () => setTheme('violet') },
 
     // Quick Actions
     { title: 'Download Resume (PDF)', category: 'Action', icon: '📄', action: () => downloadResume() },
@@ -1034,6 +1009,10 @@ function initCommandPalette() {
   if (triggerBtn) {
     triggerBtn.addEventListener('click', openPalette);
   }
+  const mobileTriggerBtn = document.getElementById('mobile-cmd-trigger');
+  if (mobileTriggerBtn) {
+    mobileTriggerBtn.addEventListener('click', openPalette);
+  }
 
   overlay.addEventListener('click', (e) => {
     if (e.target === overlay) closePalette();
@@ -1197,7 +1176,7 @@ function initShivamAIAssistant() {
 
     if (q.includes('resume') || q.includes('cv') || q.includes('download')) {
       return `📄 You can download Shivam's official resume right now:<br><br>
-      <a href="assets/resume.pdf" download="Shivam_Soni_Resume.pdf" class="badge-btn" style="display:inline-flex; margin-top:4px; padding:4px 12px; background:var(--accent); color:var(--bg-ink); font-weight:600; border-radius:12px;">📥 Download Resume (PDF)</a>`;
+      <a href="assets/resume.pdf" download="Shivam_Soni_Resume.pdf" class="badge-btn" style="display:inline-flex; margin-top:4px; padding:6px 12px; background:var(--accent); color:#ffffff; border-color:var(--accent); font-weight:600; border-radius:8px;">📥 Download Resume (PDF)</a>`;
     }
 
     if (q.includes('contact') || q.includes('email') || q.includes('hire') || q.includes('reach') || q.includes('phone')) {
