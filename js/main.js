@@ -9,7 +9,7 @@
  *  6. One-Click Copy-to-Clipboard & Toast Alerts
  *  7. Floating Back-to-Top Button
  *  8. Custom Glowing Follow-Cursor
- *  9. Multi-Theme Switcher (Cyber Teal, Neon Amber, Neural Purple)
+ *  9. Multi-Theme Switcher (Indigo Obsidian, Emerald Slate, Rose Obsidian)
  * 10. Interactive 3D Perspective Card Tilt
  * 11. Animated Number Counters
  * 12. IntersectionObserver Scroll Reveal
@@ -87,11 +87,13 @@ function initCustomCursor() {
 /* ==========================================================================
    2. Multi-Theme Switcher
    ========================================================================== */
-let currentThemeColor = '#4fd1c5';
+let currentThemeColor = '#818cf8';
 
 function initThemeSwitcher() {
   const themeButtons = document.querySelectorAll('.theme-dot-btn');
-  const savedTheme = localStorage.getItem('shivam_portfolio_theme') || 'teal';
+  const validThemes = ['indigo', 'emerald', 'rose'];
+  const stored = localStorage.getItem('shivam_portfolio_theme');
+  const savedTheme = validThemes.includes(stored) ? stored : 'indigo';
 
   setTheme(savedTheme);
 
@@ -110,9 +112,9 @@ function initThemeSwitcher() {
       btn.classList.toggle('active', btn.getAttribute('data-set-theme') === theme);
     });
 
-    if (theme === 'teal') currentThemeColor = '#4fd1c5';
-    else if (theme === 'amber') currentThemeColor = '#f59e0b';
-    else if (theme === 'purple') currentThemeColor = '#a855f7';
+    if (theme === 'indigo') currentThemeColor = '#818cf8';
+    else if (theme === 'emerald') currentThemeColor = '#34d399';
+    else if (theme === 'rose') currentThemeColor = '#fb7185';
   }
 }
 
@@ -162,14 +164,14 @@ function init3DCardTilt() {
       const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
-      
+
       const centerX = rect.width / 2;
       const centerY = rect.height / 2;
 
-      const rotateX = ((y - centerY) / centerY) * -6.5;
-      const rotateY = ((x - centerX) / centerX) * 6.5;
+      const rotateX = ((y - centerY) / centerY) * -3.5;
+      const rotateY = ((x - centerX) / centerX) * 3.5;
 
-      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`;
     });
 
     card.addEventListener('mouseleave', () => {
@@ -205,7 +207,7 @@ function initTerminalTabsAndCommands() {
   cmdButtons.forEach(btn => {
     btn.addEventListener('click', () => {
       const action = btn.getAttribute('data-exec');
-      
+
       // Auto switch to intro tab to show command execution
       tabButtons.forEach(b => b.classList.remove('active'));
       document.querySelector('.terminal-tab-btn[data-tab="intro"]').classList.add('active');
@@ -386,7 +388,7 @@ function initInteractiveNetworkCanvas() {
   function resizeCanvas() {
     width = canvas.width = canvas.parentElement.offsetWidth;
     height = canvas.height = canvas.parentElement.offsetHeight;
-    
+
     particles.length = 0;
     for (let i = 0; i < particleCount; i++) {
       particles.push(new Particle());
@@ -648,7 +650,7 @@ function initNavbar() {
    ========================================================================== */
 function initScrollReveal() {
   const revealElements = document.querySelectorAll('.reveal');
-  
+
   if (!('IntersectionObserver' in window)) {
     revealElements.forEach(el => el.classList.add('revealed'));
     return;
@@ -767,7 +769,7 @@ function playSfxSuccess() {
     osc1.stop(now + 0.08);
     osc2.start(now + 0.08);
     osc2.stop(now + 0.25);
-  } catch(e) {}
+  } catch (e) { }
 }
 
 function playSfxOpen() {
@@ -829,7 +831,8 @@ function initCommandPalette() {
     { title: 'Go to Education & Academics', category: 'Navigation', icon: '🎓', action: () => scrollToSection('education') },
     { title: 'Go to Experience & Internships', category: 'Navigation', icon: '💼', action: () => scrollToSection('experience') },
     { title: 'Go to Featured Projects', category: 'Navigation', icon: '🚀', action: () => scrollToSection('projects') },
-        // Verified Certificates
+    // Verified Certificates
+    { title: 'View Edunet / IBM SkillsBuild Emerging Technologies Internship Certificate (PDF)', category: 'Certificates', icon: '🤖', action: () => window.open('assets/certificates/edunet-ibm-skillsbuild-internship-certificate.pdf', '_blank') },
     { title: 'View WAFI Media Internship Completion Certificate (PDF)', category: 'Certificates', icon: '💼', action: () => window.open('assets/certificates/wafi-media-internship-certificate.pdf', '_blank') },
     { title: 'View Wipro TalentNext Data Science with Python Certificate (PDF)', category: 'Certificates', icon: '🐍', action: () => window.open('assets/certificates/wipro-talentnext-data-science-python.pdf', '_blank') },
     { title: 'View NPTEL Machine Learning Certificate - IIT Madras (PDF)', category: 'Certificates', icon: '🎓', action: () => window.open('assets/certificates/nptel-iit-madras-machine-learning.pdf', '_blank') },
@@ -841,7 +844,7 @@ function initCommandPalette() {
 
     { title: 'Go to Contact', category: 'Navigation', icon: '📬', action: () => scrollToSection('contact') },
 
-        // Featured Projects
+    // Featured Projects
     { title: 'Kestrel Warranty Claim Detection (Live Render)', category: 'Projects', icon: '🛡️', action: () => window.open('https://kestrel-warranty-detection.onrender.com', '_blank') },
     { title: 'Kestrel Warranty Detection GitHub Repo', category: 'GitHub', icon: '🐙', action: () => window.open('https://github.com/Shivam95800/Detection', '_blank') },
     { title: 'AI ATS Resume Scorer (Live Vercel)', category: 'Projects', icon: '🎯', action: () => window.open('https://ats-resume-checker-nine-lake.vercel.app', '_blank') },
@@ -864,9 +867,9 @@ function initCommandPalette() {
     { title: 'Java DSA & Algorithms Repository', category: 'Projects', icon: '☕', action: () => window.open('https://github.com/Shivam95800/dsa', '_blank') },
 
     // Themes
-    { title: 'Switch to Cyber Teal Theme', category: 'Theme', icon: '🟢', action: () => setTheme('teal') },
-    { title: 'Switch to Neon Amber Theme', category: 'Theme', icon: '🟡', action: () => setTheme('amber') },
-    { title: 'Switch to Neural Purple Theme', category: 'Theme', icon: '🟣', action: () => setTheme('purple') },
+    { title: 'Switch to Indigo Obsidian Theme', category: 'Theme', icon: '🟣', action: () => setTheme('indigo') },
+    { title: 'Switch to Emerald Slate Theme', category: 'Theme', icon: '🟢', action: () => setTheme('emerald') },
+    { title: 'Switch to Rose Obsidian Theme', category: 'Theme', icon: '🔴', action: () => setTheme('rose') },
 
     // Quick Actions
     { title: 'Download Resume (PDF)', category: 'Action', icon: '📄', action: () => downloadResume() },
@@ -976,8 +979,8 @@ function initCommandPalette() {
       renderResults(commands);
       return;
     }
-    const matches = commands.filter(c => 
-      c.title.toLowerCase().includes(q) || 
+    const matches = commands.filter(c =>
+      c.title.toLowerCase().includes(q) ||
       c.category.toLowerCase().includes(q)
     );
     renderResults(matches);
@@ -1044,6 +1047,7 @@ function initProjectsFilterAndSearch() {
   const filterBtns = document.querySelectorAll('.project-filter-btn');
   const searchInput = document.getElementById('project-search-input');
   const cards = document.querySelectorAll('.project-card');
+  const grid = document.getElementById('projects-grid');
   const emptyState = document.getElementById('projects-empty-state');
 
   if (!filterBtns.length || !cards.length) return;
@@ -1054,6 +1058,10 @@ function initProjectsFilterAndSearch() {
   function applyFilter() {
     let visibleCount = 0;
 
+    if (grid) {
+      grid.classList.toggle('is-filtering', activeFilter !== 'all' || Boolean(searchTerm));
+    }
+
     cards.forEach(card => {
       const category = card.getAttribute('data-category') || '';
       const tags = card.getAttribute('data-tags') || '';
@@ -1061,9 +1069,9 @@ function initProjectsFilterAndSearch() {
       const desc = card.querySelector('.project-desc')?.textContent.toLowerCase() || '';
 
       const matchesCategory = (activeFilter === 'all') || category.includes(activeFilter);
-      const matchesSearch = !searchTerm || 
-        title.includes(searchTerm) || 
-        desc.includes(searchTerm) || 
+      const matchesSearch = !searchTerm ||
+        title.includes(searchTerm) ||
+        desc.includes(searchTerm) ||
         tags.toLowerCase().includes(searchTerm);
 
       if (matchesCategory && matchesSearch) {
@@ -1199,15 +1207,9 @@ function initShivamAIAssistant() {
       • <strong>GitHub:</strong> <a href="https://github.com/Shivam95800" target="_blank" style="color:var(--accent);">github.com/Shivam95800</a>`;
     }
 
-    if (q.includes('experience') || q.includes('intern') || q.includes('wafi') || q.includes('codsoft')) {
-      return `💼 <strong>Internship & Work Experience:</strong><br><br>
-      • 🌐 <strong>Web Development Intern — WAFI Media Marketing Solutions Pvt. Ltd.</strong> (Jul – Sept 2026, 2 Months)<br>
-      • 💻 <strong>Web Development Intern — CodSoft</strong> (Sept 2025, 4 Weeks, 3 deployed projects)<br><br>
-      <a href="#experience" onclick="document.getElementById('ai-chat-close-btn').click();" style="color:var(--accent); text-decoration:underline;">Jump to Work Experience →</a>`;
-    }
-
     if (q.includes('certif') || q.includes('award') || q.includes('wipro') || q.includes('talentnext') || q.includes('oracle') || q.includes('nptel') || q.includes('infosys')) {
       return `🏆 <strong>Verified Certifications & Credentials:</strong><br><br>
+      • 🤖 <strong>Emerging Technologies Internship (Agentic AI, Cyber Security & Quantum Computing):</strong> Edunet Foundation × AICTE, IBM SkillsBuild (Nov–Dec 2026)<br>
       • 💼 <strong>Web Development Internship:</strong> WAFI Media Marketing Solutions Pvt. Ltd. (Jul–Sept 2026)<br>
       • 🐍 <strong>Data Science with Python (TalentNext):</strong> Wipro Limited (Jul–Oct 2026)<br>
       • 🤖 <strong>OCI 2025 Certified AI Foundations Associate:</strong> Oracle University<br>
@@ -1216,6 +1218,14 @@ function initShivamAIAssistant() {
       • 🌐 <strong>HTML - Advanced:</strong> Infosys Springboard<br>
       • 📄 <strong>Web Development Virtual Internship Offer:</strong> CodSoft<br><br>
       <a href="#awards" onclick="document.getElementById('ai-chat-close-btn').click();" style="color:var(--accent); text-decoration:underline;">View & open certificate PDFs →</a>`;
+    }
+
+    if (q.includes('experience') || q.includes('intern') || q.includes('edunet') || q.includes('ibm') || q.includes('skillsbuild') || q.includes('aicte') || q.includes('agentic') || q.includes('wafi') || q.includes('codsoft')) {
+      return `💼 <strong>Internship & Work Experience:</strong><br><br>
+      • 🤖 <strong>Emerging Technologies Intern — Edunet Foundation × AICTE (IBM SkillsBuild)</strong> (Nov – Dec 2026, 4 Weeks — Agentic AI, Cyber Security & Quantum Computing)<br>
+      • 🌐 <strong>Web Development Intern — WAFI Media Marketing Solutions Pvt. Ltd.</strong> (Jul – Sept 2026, 2 Months)<br>
+      • 💻 <strong>Web Development Intern — CodSoft</strong> (Sept 2025, 4 Weeks, 3 deployed projects)<br><br>
+      <a href="#experience" onclick="document.getElementById('ai-chat-close-btn').click();" style="color:var(--accent); text-decoration:underline;">Jump to Work Experience →</a>`;
     }
 
     if (q.includes('leetcode') || q.includes('dsa') || q.includes('algorithm')) {
@@ -1300,7 +1310,7 @@ function initAIGuidedTour() {
       target: '#awards',
       title: 'Official Verified Certifications',
       desc: 'View official verified credentials including OCI 2025 AI Foundations Associate and NPTEL (IIT Madras) Machine Learning with direct PDF access.',
-      action: () => {}
+      action: () => { }
     },
     {
       target: '#ai-chat-bubble',

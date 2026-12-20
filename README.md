@@ -5,7 +5,7 @@
 [![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Shivam95800)
 [![Email](https://img.shields.io/badge/Email-Contact%20Me-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:shivam301102@gmail.com)
 
-A modern, high-performance, ultra-interactive developer portfolio website built with a **Cyber Glass & Python Notebook aesthetic**.
+A modern, high-performance, ultra-interactive developer portfolio website built with an **Obsidian Bento SaaS aesthetic** (Deep Obsidian, Electric Indigo & Emerald).
 
 <p align="center">
   <img src="assets/portfolio_ai_demo.gif" width="100%" alt="Shivam Soni Portfolio Showcase" />
@@ -20,6 +20,7 @@ A modern, high-performance, ultra-interactive developer portfolio website built 
 - ⚡ **Spotlight Command Palette (`Ctrl + K`):** Fast, keyboard-first navigation inspired by Raycast and VS Code.
 - 🚀 **20 Deployed Projects Showcase:** Filterable by category (*AI & Vision, Full-Stack & Web, NLP & Chatbots, DSA & Java*) with live demos and GitHub source code.
 - 🏆 **Verified Certifications Suite:** View official certificate PDFs directly on the website:
+  - **Emerging Technologies Internship Completion Certificate** (Edunet Foundation × AICTE, IBM SkillsBuild)
   - **Web Development Internship Completion Certificate** (WAFI Media Marketing Solutions Pvt. Ltd.)
   - **Data Science with Python (TalentNext)** (Wipro Limited)
   - **OCI 2025 Certified AI Foundations Associate** (Oracle University)
@@ -29,7 +30,7 @@ A modern, high-performance, ultra-interactive developer portfolio website built 
   - **Web Development Virtual Internship Offer** (CodSoft)
 - 🔊 **Web Audio API SFX:** Zero-latency sci-fi synthesized sound effects on hover and click with a navbar audio mute toggle.
 - 🎬 **AI Guided Walkthrough Tour:** One-click cinematic presentation that scrolls, spotlights, and demonstrates key features step-by-step.
-- 🎨 **3 Cyber Glass Themes:** Switch on-the-fly between *Cyber Teal*, *Neon Amber*, and *Neural Purple*.
+- 🎨 **3 Obsidian Bento Themes:** Switch on-the-fly between *Indigo Obsidian*, *Emerald Slate*, and *Rose Obsidian*.
 
 ---
 
@@ -48,6 +49,7 @@ Portfolio/
 │   ├── portfolio_ai_demo.gif  # AI animated video showcase
 │   ├── portfolio_ai_demo.webp # High-resolution WebP animation
 │   └── certificates/       # Official verified PDF credentials
+│       ├── edunet-ibm-skillsbuild-internship-certificate.pdf
 │       ├── wafi-media-internship-certificate.pdf
 │       ├── wipro-talentnext-data-science-python.pdf
 │       ├── oracle-cloud-ai-foundations.pdf
